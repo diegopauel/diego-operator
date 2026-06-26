@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diego — AI Automation Operator</title>
+<meta name="description" content="I install AI automation that does real work — lead capture, ops, content, monitoring — and I ship it live, not as a slide deck." />
+<meta property="og:title" content="Diego — AI Automation Operator" />
+<meta property="og:description" content="I build AI systems that run themselves and ship them to production. Not decks — working software." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#16140f;
+    --paper:#f4efe6;
+    --paper-2:#ece5d6;
+    --line:#d8cfbd;
+    --accent:#c2410c;      /* burnt orange */
+    --accent-ink:#7c2d12;
+    --muted:#6b6453;
+    --green:#3f6212;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  /* nav */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+  .mark{font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:-.02em;font-size:15px}
+  .mark span{color:var(--accent)}
+  .nav-cta{font-family:"IBM Plex Mono",monospace;font-size:13px;text-decoration:none;border:1px solid var(--ink);padding:9px 16px;border-radius:2px;transition:.15s}
+  .nav-cta:hover{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  header{padding:88px 0 72px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px}
+  h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.02em;max-width:16ch}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:54ch;margin-top:26px}
+  .cta-row{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+  .btn{font-family:"IBM Plex Mono",monospace;font-size:14px;text-decoration:none;padding:13px 22px;border-radius:2px;transition:.15s;display:inline-block}
+  .btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .svc-card h3{font-family:"Fraunces",serif;font-weight:500;font-size:21px;margin-bottom:10px}
+  .svc-card p{font-size:15px;color:var(--muted)}
+  .svc-card .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:13px;display:block;margin-bottom:14px}
+
+  /* case studies */
+  .case{padding:34px 0;border-bottom:1px solid var(--line)}
+  .case:last-child{border-bottom:none}
+  .case-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .case-head .idx{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:14px}
+  .case-head h3{font-family:"Fraunces",serif;font-weight:500;font-size:24px;letter-spacing:-.01em}
+  .case dl{display:grid;grid-template-columns:120px 1fr;gap:6px 20px;font-size:15px}
+  .case dt{font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+  .case dd{color:var(--ink)}
+  .case dd.result{color:var(--green);font-weight:500}
+  .stack{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+
+  /* proof strip */
+  .proof{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:13px;border:1px solid var(--line);background:var(--paper-2);padding:8px 14px;border-radius:2px}
+  .chip b{color:var(--accent-ink)}
+
+  /* contact */
+  .contact{background:var(--ink);color:var(--paper);border-radius:4px;padding:48px 40px;margin-top:8px}
+  .contact h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;margin-bottom:14px}
+  .contact p{color:#c9c2b2;max-width:50ch;margin-bottom:26px}
+  .contact .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .contact a.mail{font-family:"IBM Plex Mono",monospace;font-size:16px;color:#fff;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+  .rate{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#9a9483;margin-top:22px}
+
+  footer{padding:40px 0 60px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media(max-width:680px){
+    .svc{grid-template-columns:1fr}
+    .case dl{grid-template-columns:1fr}
+    .case dt{padding-top:10px}
+    .contact{padding:36px 24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="mark">diego<span>.</span>ops</div>
+    <span style="display:flex;gap:10px;align-items:center">
+      <a class="nav-cta" href="/resume" style="border-color:var(--line)">Résumé</a>
+      <a class="nav-cta" href="#contact">Hire me →</a>
+    </span>
+  </nav>
+
+  <header>
+    <div class="tag">AI Automation Operator</div>
+    <h1>I build AI systems that <em>run themselves</em> — and ship them live.</h1>
+    <p class="lede">Not slide decks, not prototypes. Working software in production: lead capture, internal copilots, ops automation, monitoring. If a task eats your week, I make it run without you.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Book a 15-min scope call</a>
+      <a class="btn btn-ghost" href="#work">See the work ↓</a>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="eyebrow">What I do</div>
+    <div class="svc">
+      <div class="svc-card">
+        <span class="n">01</span>
+        <h3>AI workflows</h3>
+        <p>Research → draft → deliver pipelines, agents, and internal copilots built on Claude. The busywork runs itself.</p>
+      </div>
+      <div class="svc-card">
+        <span class="n">02</span>
+        <h3>Ops automation</h3>
+        <p>Connect your tools so intake, follow-up, reporting and monitoring happen on a schedule — not on your time.</p>
+      </div>
+      <div class="svc-card">
+        <span class="n">03</span>
+        <h3>Ship it live</h3>
+        <p>Astro / Next on Cloudflare or Vercel, deployed and measured. You get working software and the receipts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="eyebrow">Selected work</div>
+
+    <div class="case">
+      <div class="case-head"><span class="idx">A</span><h3>Autonomous outreach engine</h3></div>
+      <dl>
+        <dt>Problem</dt><dd>Founder burning hours a day on manual cold outreach with no reliable follow-up.</dd>
+        <dt>Built</dt><dd>A pipeline that sends, logs, watches the inbox in real time, classifies every reply, drafts responses, and pings the phone the moment a lead goes hot.</dd>
+        <dt>Stack</dt><dd class="stack">Python · Claude API · IMAP IDLE daemon · systemd · Telegram</dd>
+        <dt>Result</dt><dd class="result">Outreach runs hands-off daily; hot replies surface to the phone in seconds.</dd>
+      </dl>
+    </div>
+
+    <div class="case">
+      <div class="case-head"><span class="idx">B</span><h3>AI assessment product — a day of expert work in minutes</h3></div>
+      <dl>
+        <dt>Problem</dt><dd>Each $1K business assessment took a full day of manual research and analysis.</dd>
+        <dt>Built</dt><dd>A multi-module pipeline that scans a business, runs multi-agent reasoning, scores fixes by effort × impact, forecasts dollar ROI, and renders a client-ready deliverable.</dd>
+        <dt>Stack</dt><dd class="stack">Claude multi-agent · PageSpeed / SEO / security APIs · HTML deliverable</dd>
+        <dt>Result</dt><dd class="result">Day-long expert workflow compressed to minutes — productized and repeatable.</dd>
+      </dl>
+    </div>
+
+    <div class="case">
+      <div class="case-head"><span class="idx">C</span><h3>AI ops copilot — run the business from your phone</h3></div>
+      <dl>
+        <dt>Problem</dt><dd>Operator needed to act on the business while away from the desk.</dd>
+        <dt>Built</dt><dd>A Claude-powered operator on Telegram/WhatsApp with 11 tools — task capture, email triage, scheduling, web actions — plus voice in and out.</dd>
+        <dt>Stack</dt><dd class="stack">Claude + tool use · Telegram / WhatsApp · Whisper STT · TTS · VPS</dd>
+        <dt>Result</dt><dd class="result">The whole business is operable from a phone; nothing waits for the laptop.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="eyebrow">How I work</div>
+    <div class="proof">
+      <span class="chip"><b>Production</b>, not prototypes</span>
+      <span class="chip">Ship in <b>days</b>, not quarters</span>
+      <span class="chip">Anthropic / <b>Claude</b> specialist</span>
+      <span class="chip">Fixed-price first project</span>
+      <span class="chip">You keep the code</span>
+      <span class="chip">Daily over-communication</span>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:none;padding-bottom:20px">
+    <div class="contact">
+      <h2>Got a task that should run itself?</h2>
+      <p>Tell me the thing that eats your week. I'll come to a 15-minute call with a concrete plan and a timeline — usually measured in days.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="mailto:diego@wellvio.io?subject=AI%20automation%20project">Email me →</a>
+        <a class="mail" href="mailto:diego@wellvio.io">diego@wellvio.io</a>
+      </div>
+      <div class="rate">Rate: $90/hr · open to monthly retainers for ongoing ops</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> Diego — AI Automation Operator</span>
+    <span>Built to ship.</span>
+  </footer>
+
+</div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
